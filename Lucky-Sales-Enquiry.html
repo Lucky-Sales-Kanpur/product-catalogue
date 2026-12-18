@@ -320,6 +320,11 @@
         <div class="error-msg">Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9</div>
       </div>
 
+      <div class="field-group" id="fg-email">
+        <label>Email ID <span style="font-weight:400; color:#aaa; font-size:11px;">(optional)</span></label>
+        <input type="email" id="email" placeholder="e.g. rajesh@gmail.com" autocomplete="email">
+      </div>
+
       <div class="field-group" id="fg-shop">
         <label>Shop / Business Name</label>
         <input type="text" id="shop" placeholder="e.g. Rajesh Cycle Store" autocomplete="organization">
@@ -403,6 +408,7 @@ function sendWhatsApp(number) {
 
   const name = document.getElementById('name').value.trim();
   const contact = document.getElementById('contact').value.trim();
+  const email = document.getElementById('email').value.trim();
   const shop = document.getElementById('shop').value.trim();
   const city = document.getElementById('city').value.trim();
   const message = document.getElementById('message').value.trim();
@@ -410,6 +416,7 @@ function sendWhatsApp(number) {
   let text = `🛒 *New Enquiry — Lucky Sales*\n\n`;
   text += `👤 *Name:* ${name}\n`;
   text += `📞 *Contact:* ${contact}\n`;
+  if (email) text += `📧 *Email:* ${email}\n`;
   if (shop) text += `🏪 *Shop:* ${shop}\n`;
   text += `🏙️ *City:* ${city}\n`;
   if (message) text += `💬 *Message:* ${message}\n`;
