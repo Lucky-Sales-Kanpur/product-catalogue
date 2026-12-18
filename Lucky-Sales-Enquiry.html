@@ -211,6 +211,26 @@
     color: #1a1a2e;
   }
 
+  /* ── DIGIT COUNTER ── */
+  .digit-count {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 4px;
+    text-align: right;
+    transition: color 0.2s;
+  }
+  .digit-count.partial {
+    color: #e8a838;
+  }
+  .digit-count.complete {
+    color: #25d366;
+    font-weight: 700;
+  }
+  .digit-count.overflow {
+    color: #e74c3c;
+    font-weight: 700;
+  }
+
   /* ── ERROR STATE ── */
   .field-group.error input,
   .field-group.error textarea {
@@ -295,8 +315,9 @@
 
       <div class="field-group" id="fg-contact">
         <label>Contact Number <span class="required">*</span></label>
-        <input type="tel" id="contact" placeholder="e.g. 9876543210" maxlength="10" autocomplete="tel">
-        <div class="error-msg">Please enter a valid 10-digit number</div>
+        <input type="tel" id="contact" placeholder="e.g. 9876543210" maxlength="10" minlength="10" pattern="[6-9]\d{9}" inputmode="numeric" autocomplete="tel">
+        <div class="digit-count" id="digitCount">0 / 10 digits</div>
+        <div class="error-msg">Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9</div>
       </div>
 
       <div class="field-group" id="fg-shop">
@@ -362,10 +383,10 @@ function validate() {
   if (!name) { fgName.classList.add('error'); valid = false; }
   else { fgName.classList.remove('error'); }
 
-  // Contact
+  // Contact — must be exactly 10 digits starting with 6, 7, 8 or 9
   const contact = document.getElementById('contact').value.trim();
   const fgContact = document.getElementById('fg-contact');
-  if (!/^\d{10}$/.test(contact)) { fgContact.classList.add('error'); valid = false; }
+  if (!/^[6-9]\d{9}$/.test(contact)) { fgContact.classList.add('error'); valid = false; }
   else { fgContact.classList.remove('error'); }
 
   // City
@@ -413,9 +434,44 @@ document.querySelectorAll('input, textarea').forEach(el => {
   });
 });
 
-// Allow only digits in contact field
-document.getElementById('contact').addEventListener('input', function() {
+// Contact field — only digits, max 10, live counter
+const contactInput = document.getElementById('contact');
+const digitCount = document.getElementById('digitCount');
+
+function updateDigitCount() {
+  const len = contactInput.value.length;
+  digitCount.textContent = len + ' / 10 digits';
+  digitCount.classList.remove('partial', 'complete', 'overflow');
+  if (len === 10) {
+    if (/^[6-9]/.test(contactInput.value)) {
+      digitCount.textContent = '✅ 10 / 10 digits';
+      digitCount.classList.add('complete');
+    } else {
+      digitCount.textContent = '⚠️ Must start with 6, 7, 8 or 9';
+      digitCount.classList.add('overflow');
+    }
+  } else if (len > 0) {
+    digitCount.classList.add('partial');
+  }
+}
+
+contactInput.addEventListener('input', function() {
   this.value = this.value.replace(/\D/g, '').slice(0, 10);
+  updateDigitCount();
+});
+
+contactInput.addEventListener('paste', function(e) {
+  e.preventDefault();
+  const pasted = (e.clipboardData || window.clipboardData).getData('text');
+  const digits = pasted.replace(/\D/g, '').slice(-10);
+  this.value = digits;
+  updateDigitCount();
+});
+
+contactInput.addEventListener('keypress', function(e) {
+  if (!/\d/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Tab') {
+    e.preventDefault();
+  }
 });
 </script>
 
