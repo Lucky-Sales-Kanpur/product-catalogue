@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Sales — Product Catalogue 2026</title>
+<style>
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fff;
+    color: #1a1a2e;
+    line-height: 1.5;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    background: #1a1a2e;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+  }
+  .cover-logo {
+    width: 100px;
+    height: 100px;
+    border: 4px solid #e8a838;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 900;
+    color: #e8a838;
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    margin-bottom: 4px;
+  }
+  .cover h1 span { color: #e8a838; }
+  .cover .subtitle {
+    font-size: 16px;
+    letter-spacing: 6px;
+    color: #e8a838;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .cover .tagline {
+    font-size: 18px;
+    color: #b0b0c8;
+    max-width: 500px;
+    margin-bottom: 48px;
+  }
+  .cover .contact-row {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+  }
+  .cover .contact-box {
+    text-align: center;
+  }
+  .cover .contact-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #e8a838;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .cover .contact-number {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+  .cover .divider-v {
+    width: 2px;
+    height: 50px;
+    background: rgba(255,255,255,0.15);
+  }
+  .cover .brands-note {
+    margin-top: 48px;
+    font-size: 13px;
+    color: #7a7a9e;
+    letter-spacing: 1px;
+  }
+
+  /* ── SECTION PAGES ── */
+  .section-page {
+    padding: 40px 32px;
+    page-break-before: always;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #e8a838;
+  }
+  .section-header .accent-bar {
+    width: 6px;
+    height: 32px;
+    background: #e8a838;
+    border-radius: 3px;
+  }
+  .section-header h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a1a2e;
+  }
+  .section-header .count {
+    background: #1a1a2e;
+    color: #e8a838;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+
+  /* ── PRODUCT GRID ── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .product-card {
+    border: 1px solid #e8e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    transition: transform 0.2s;
+  }
+  .product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .product-img-wrapper {
+    background: #f5f0e8;
+    padding: 12px;
+    text-align: center;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .product-img-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .product-info {
+    padding: 14px 16px;
+  }
+  .product-category-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8a838;
+    margin-bottom: 4px;
+  }
+  .product-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+  }
+  .product-desc {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+  }
+  .product-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #f0f0f8;
+    color: #555;
+  }
+  .tag.active {
+    background: #1a1a2e;
+    color: #e8a838;
+  }
+  .color-dots {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+  }
+  .color-text {
+    font-size: 11px;
+    color: #888;
+    margin-left: 4px;
+  }
+
+  /* ── WHATSAPP PRODUCTS ── */
+  .whatsapp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .whatsapp-card {
+    border: 1px solid #e8e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .whatsapp-img-wrapper {
+    background: #fff;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .whatsapp-img-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* ── BRANDS PAGE ── */
+  .brands-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 24px;
+  }
+  .brand-pill {
+    background: #1a1a2e;
+    color: #e8a838;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .brands-img {
+    max-width: 100%;
+    border-radius: 12px;
+    margin-top: 24px;
+    border: 1px solid #eee;
+  }
+
+  /* ── FOOTER / CONTACT PAGE ── */
+  .contact-page {
+    background: #1a1a2e;
+    color: #fff;
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-before: always;
+  }
+  .contact-page h2 {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+  .contact-page .cta-text {
+    font-size: 16px;
+    color: #b0b0c8;
+    margin-bottom: 40px;
+    max-width: 500px;
+  }
+  .contact-cards {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+  .contact-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 28px 40px;
+    text-align: center;
+  }
+  .contact-card .label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #e8a838;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .contact-card .number {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+  .contact-footer-note {
+    font-size: 13px;
+    color: #7a7a9e;
+    margin-top: 24px;
+  }
+  .footer-strip {
+    background: #e8a838;
+    color: #1a1a2e;
+    text-align: center;
+    padding: 14px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 3px;
+  }
+
+  /* ── PRINT ADJUSTMENTS ── */
+  @media print {
+    .product-card:hover { transform: none; box-shadow: none; }
+    .product-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .whatsapp-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media screen and (max-width: 768px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .whatsapp-grid { grid-template-columns: repeat(2, 1fr); }
+    .cover h1 { font-size: 36px; }
+    .cover .contact-row { flex-direction: column; gap: 16px; }
+    .cover .divider-v { width: 50px; height: 2px; }
+    .contact-cards { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ COVER PAGE ══════════════ -->
+<div class="cover">
+  <div class="cover-logo">LC</div>
+  <h1>LUCKY <span>SALES</span></h1>
+  <div class="subtitle">Product Catalogue 2026</div>
+  <div class="tagline">Your one-stop shop for kids' rides, cycles, scooters &amp; baby products</div>
+  <div class="contact-row">
+    <div class="contact-box">
+      <div class="contact-label">Call / WhatsApp</div>
+      <div class="contact-number">8808855855</div>
+    </div>
+    <div class="divider-v"></div>
+    <div class="contact-box">
+      <div class="contact-label">Call / WhatsApp</div>
+      <div class="contact-number">7408666688</div>
+    </div>
+  </div>
+  <div class="brands-note">Featuring LUUSA Collection 2026 &amp; 13+ Partner Brands</div>
+</div>
+
+<!-- ══════════════ ELECTRIC RIDE-ONS ══════════════ -->
+<div class="section-page">
+  <div class="section-header">
+    <div class="accent-bar"></div>
+    <h2>Electric Ride-Ons</h2>
+    <span class="count">22 PRODUCTS</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="01 Merc.png" alt="Merc">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">MERC</div>
+        <div class="product-desc">Bold electric jeep with music and lights, built for little drivers.</div>
+        <div class="product-tags">
+          <span class="tag">4 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="02 Thunder.png" alt="Thunder">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">THUNDER</div>
+        <div class="product-desc">Sporty electric car with realistic engine sounds and LED headlights.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="03 Storm.png" alt="Storm">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">STORM</div>
+        <div class="product-desc">Powerful ride-on SUV with remote control and suspension.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+          <span class="tag active">Remote</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="04 Royal Electric.png" alt="Royal Electric">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">ROYAL ELECTRIC</div>
+        <div class="product-desc">Royal-style electric ride-on with premium finish and comfort seat.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="05 Dhurandhar.png" alt="Dhurandhar">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">DHURANDHAR</div>
+        <div class="product-desc">Retro cruiser-style electric bike with support wheels, music and lights.</div>
+        <div class="product-tags">
+          <span class="tag">6 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="06 R-7.png" alt="R-7">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">R-7</div>
+        <div class="product-desc">Sporty electric bike with racing design and training wheels.</div>
+        <div class="product-tags">
+          <span class="tag">4 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="07 Vespino DLX.png" alt="Vespino DLX">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">VESPINO DLX</div>
+        <div class="product-desc">Classic scooter-style ride-on with deluxe features.</div>
+        <div class="product-tags">
+          <span class="tag">4 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="08 Vespino with Backrest.png" alt="Vespino with Backrest">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">VESPINO WITH BACKREST</div>
+        <div class="product-desc">Vespino scooter with added backrest for extra comfort.</div>
+        <div class="product-tags">
+          <span class="tag">4 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+          <span class="tag active">Backrest</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="09 S-800.png" alt="S-800">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">S-800</div>
+        <div class="product-desc">Three-wheel kids' electric bike with music and lights.</div>
+        <div class="product-tags">
+          <span class="tag">4 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="10 S-400.png" alt="S-400">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">S-400</div>
+        <div class="product-desc">Compact three-wheel electric bike for younger riders.</div>
+        <div class="product-tags">
+          <span class="tag">4 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="11 Wilfy.png" alt="Wilfy">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">WILFY</div>
+        <div class="product-desc">Fun electric ride-on with playful design for toddlers.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="12 Rapid 500.png" alt="Rapid 500">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">RAPID 500</div>
+        <div class="product-desc">High-speed electric bike with sporty styling.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="13 Rapid 250.png" alt="Rapid 250">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">RAPID 250</div>
+        <div class="product-desc">Entry-level electric bike with sporty look.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="16 Alpha 500.png" alt="Alpha 500">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">ALPHA 500</div>
+        <div class="product-desc">Premium electric ATV with rugged tyres and suspension.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="17 Alpha 250.png" alt="Alpha 250">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">ALPHA 250</div>
+        <div class="product-desc">Compact electric ATV for adventurous kids.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="18 R1.png" alt="R1">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">R1</div>
+        <div class="product-desc">Sleek racing-style electric bike.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="19 Nitro 500.png" alt="Nitro 500">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">NITRO 500</div>
+        <div class="product-desc">High-performance electric dirt bike with chunky tyres.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="20 Nitro 250.png" alt="Nitro 250">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">NITRO 250</div>
+        <div class="product-desc">Mid-range electric dirt bike for little adventurers.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="23 Kawa Z4.png" alt="Kawa Z4">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">KAWA Z4</div>
+        <div class="product-desc">Electric superbike inspired by racing machines.</div>
+        <div class="product-tags">
+          <span class="tag">4 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="24 S-250.png" alt="S-250">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">S-250</div>
+        <div class="product-desc">Compact electric three-wheeler for first-time riders.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="34 Cooper.png" alt="Cooper">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Electric Ride-Ons</div>
+        <div class="product-name">COOPER</div>
+        <div class="product-desc">Mini Cooper-style electric ride-on car.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Music &amp; Light</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ TRICYCLES & KIDS' BIKES ══════════════ -->
+<div class="section-page">
+  <div class="section-header">
+    <div class="accent-bar"></div>
+    <h2>Tricycles &amp; Kids' Bikes</h2>
+    <span class="count">5 PRODUCTS</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="14 Nova Pro.png" alt="Nova Pro">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Tricycles &amp; Kids' Bikes</div>
+        <div class="product-name">NOVA PRO</div>
+        <div class="product-desc">Premium tricycle with parent push handle and safety harness.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Push Handle</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="15 Nova.png" alt="Nova">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Tricycles &amp; Kids' Bikes</div>
+        <div class="product-name">NOVA</div>
+        <div class="product-desc">Tricycle with parent push handle.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Push Handle</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="21 Air X Pro.png" alt="Air X Pro">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Tricycles &amp; Kids' Bikes</div>
+        <div class="product-name">AIR X PRO</div>
+        <div class="product-desc">Advanced kids' tricycle with air-filled tyres and canopy.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Air Tyres</span>
+          <span class="tag active">Canopy</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="22 Air X.png" alt="Air X">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Tricycles &amp; Kids' Bikes</div>
+        <div class="product-name">AIR X</div>
+        <div class="product-desc">Kids' tricycle with air-filled tyres.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Air Tyres</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="25 Mickey Bike.png" alt="Mickey Bike">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Tricycles &amp; Kids' Bikes</div>
+        <div class="product-name">MICKEY BIKE</div>
+        <div class="product-desc">Kids' bicycle with training wheels and a front basket.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ SCOOTERS ══════════════ -->
+<div class="section-page">
+  <div class="section-header">
+    <div class="accent-bar"></div>
+    <h2>Scooters</h2>
+    <span class="count">8 PRODUCTS</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="26 Runner 04.png" alt="Runner 04">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Scooters</div>
+        <div class="product-name">RUNNER 04</div>
+        <div class="product-desc">Three-wheel kick scooter with foldable design.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Foldable</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="27 Runner 03.png" alt="Runner 03">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Scooters</div>
+        <div class="product-name">RUNNER 03</div>
+        <div class="product-desc">Adjustable-height kick scooter for growing kids.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">Adjustable</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="28 Runner Monkey.png" alt="Runner Monkey">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Scooters</div>
+        <div class="product-name">RUNNER MONKEY</div>
+        <div class="product-desc">Fun monkey-themed scooter for young riders.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="29 Runner 01.png" alt="Runner 01">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Scooters</div>
+        <div class="product-name">RUNNER 01</div>
+        <div class="product-desc">Two-wheel kick scooter for growing riders.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="30 Runner 02.png" alt="Runner 02">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Scooters</div>
+        <div class="product-name">RUNNER 02</div>
+        <div class="product-desc">Sturdy kick scooter with wide deck.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="31 Runner 05.png" alt="Runner 05">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Scooters</div>
+        <div class="product-name">RUNNER 05</div>
+        <div class="product-desc">Premium kick scooter with LED wheels.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+          <span class="tag active">LED Wheels</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="32 Twister DLX.png" alt="Twister DLX">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Scooters</div>
+        <div class="product-name">TWISTER DLX</div>
+        <div class="product-desc">Twist-and-go scooter with deluxe features.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="33 Zoomer DLX.png" alt="Zoomer DLX">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Scooters</div>
+        <div class="product-name">ZOOMER DLX</div>
+        <div class="product-desc">Zoomer scooter deluxe edition with wider base.</div>
+        <div class="product-tags">
+          <span class="tag">3 colours</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ BABY PRODUCTS ══════════════ -->
+<div class="section-page">
+  <div class="section-header">
+    <div class="accent-bar"></div>
+    <h2>Baby Products</h2>
+    <span class="count">2 PRODUCTS</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="35 High Chair.png" alt="High Chair">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Baby Products</div>
+        <div class="product-name">HIGH CHAIR</div>
+        <div class="product-desc">Baby high chair for easy mealtimes.</div>
+        <div class="product-tags">
+          <span class="tag">2 colours</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrapper">
+        <img src="36 Tiny Steps.png" alt="Tiny Steps">
+      </div>
+      <div class="product-info">
+        <div class="product-category-label">Baby Products</div>
+        <div class="product-name">TINY STEPS</div>
+        <div class="product-desc">Baby push walker for those first steps.</div>
+        <div class="product-tags">
+          <span class="tag">4 colours</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ MORE PRODUCTS (WHATSAPP IMAGES) ══════════════ -->
+<div class="section-page">
+  <div class="section-header">
+    <div class="accent-bar"></div>
+    <h2>More Products In-Store</h2>
+    <span class="count">MULTI-BRAND</span>
+  </div>
+  <p style="color:#666; margin-bottom:20px; font-size:14px;">
+    In addition to the LUUSA 2026 collection, Lucky Sales stocks a wide variety of products from multiple leading brands. Here's a glimpse of what's available in-store:
+  </p>
+  <div class="whatsapp-grid">
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.42 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.42 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.43 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.43 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.44 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.44 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.44 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.45 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.45 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.46 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.46 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.46 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.47 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.47 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.47 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.48 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.48 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.48 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.49 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.49 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.50 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.50 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.50 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.51 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.51 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.51 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.52 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.52 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.52 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.53 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.53 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.54 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.54 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.54 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.55 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.55 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.56 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.56 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.57 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.57 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.57 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.58 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.58 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.58 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.59 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.59 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.03.59 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.00 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.00 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.01 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.01 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.02 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.02 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.02 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.03 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.03 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.04 PM.jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.04 PM (1).jpeg" alt="Product">
+      </div>
+    </div>
+    <div class="whatsapp-card">
+      <div class="whatsapp-img-wrapper">
+        <img src="WhatsApp Image 2026-12-17 at 1.04.04 PM (2).jpeg" alt="Product">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ BRANDS PAGE ══════════════ -->
+<div class="section-page">
+  <div class="section-header">
+    <div class="accent-bar"></div>
+    <h2>Our Partner Brands</h2>
+    <span class="count">13+ BRANDS</span>
+  </div>
+  <div style="text-align:center;">
+    <img class="brands-img" src="WhatsApp Image 2026-12-17 at 1.04.05 PM.jpeg" alt="Partner Brands">
+  </div>
+  <div class="brands-grid">
+    <span class="brand-pill">Luusa</span>
+    <span class="brand-pill">Play Tool</span>
+    <span class="brand-pill">Solid</span>
+    <span class="brand-pill">Cosmo</span>
+    <span class="brand-pill">Toypod</span>
+    <span class="brand-pill">Bhasin</span>
+    <span class="brand-pill">Vesco Cycles</span>
+    <span class="brand-pill">Jimmi Products</span>
+    <span class="brand-pill">Star Liliput</span>
+    <span class="brand-pill">Stylo Kids Cycles</span>
+    <span class="brand-pill">Carnival</span>
+    <span class="brand-pill">Style Zone</span>
+    <span class="brand-pill">Guddu Toys</span>
+  </div>
+</div>
+
+<!-- ══════════════ CONTACT PAGE ══════════════ -->
+<div class="contact-page">
+  <div class="cover-logo" style="margin-bottom:20px;">LC</div>
+  <h2>Visit Lucky Sales Today!</h2>
+  <div class="cta-text">
+    Largest collection of kids' rides, cycles, scooters &amp; baby products.<br>
+    Wholesale &amp; retail enquiries welcome.
+  </div>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="label">Call / WhatsApp</div>
+      <div class="number">8808855855</div>
+    </div>
+    <div class="contact-card">
+      <div class="label">Call / WhatsApp</div>
+      <div class="number">7408666688</div>
+    </div>
+  </div>
+  <div class="contact-footer-note">
+    Call or WhatsApp us for prices, bulk orders, and availability
+  </div>
+  <div style="margin-top:28px;">
+    <a href="Lucky-Sales-Enquiry.html" style="display:inline-block; background:#e8a838; color:#1a1a2e; padding:16px 40px; border-radius:30px; font-weight:800; font-size:16px; letter-spacing:2px; text-decoration:none; transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">📋 ENQUIRE NOW ON WHATSAPP</a>
+  </div>
+</div>
+
+<div class="footer-strip">
+  AVAILABLE AT LUCKY SALES &bull; CALL: 8808855855 / 7408666688
+</div>
+
+</body>
+</html>

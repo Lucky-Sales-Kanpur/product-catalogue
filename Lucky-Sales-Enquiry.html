@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Sales — Enquiry Form</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f0e8;
+    color: #1a1a2e;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: #1a1a2e;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px 32px;
+  }
+  .header-logo {
+    width: 80px;
+    height: 80px;
+    border: 3px solid #e8a838;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+    color: #e8a838;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 4px;
+  }
+  .header h1 span { color: #e8a838; }
+  .header .subtitle {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: #e8a838;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .header .tagline {
+    font-size: 15px;
+    color: #b0b0c8;
+    margin-top: 12px;
+  }
+
+  /* ── FORM CONTAINER ── */
+  .form-section {
+    max-width: 520px;
+    margin: -24px auto 0;
+    padding: 0 16px 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .form-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 36px 32px 32px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+  }
+  .form-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a2e;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .form-desc {
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  /* ── FORM FIELDS ── */
+  .field-group {
+    margin-bottom: 20px;
+  }
+  .field-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  .field-group label .required {
+    color: #e8a838;
+    margin-left: 2px;
+  }
+  .field-group input,
+  .field-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e8e8f0;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1a1a2e;
+    background: #fafafa;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .field-group input:focus,
+  .field-group textarea:focus {
+    border-color: #e8a838;
+    box-shadow: 0 0 0 3px rgba(232,168,56,0.15);
+    background: #fff;
+  }
+  .field-group input::placeholder,
+  .field-group textarea::placeholder {
+    color: #bbb;
+  }
+  .field-group textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  /* ── WHATSAPP BUTTONS ── */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .btn-whatsapp {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 12px;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-decoration: none;
+  }
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+  }
+  .btn-whatsapp:active {
+    transform: translateY(0);
+  }
+  .btn-wa-1 {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+  }
+  .btn-wa-2 {
+    background: linear-gradient(135deg, #1a1a2e, #2d2d50);
+    border: 2px solid #e8a838;
+  }
+  .btn-whatsapp svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+  .btn-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+  }
+  .btn-label .btn-small {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.85;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .btn-label .btn-number {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  /* ── BROCHURE LINK ── */
+  .brochure-link {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+  }
+  .brochure-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #1a1a2e;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 10px 24px;
+    border: 2px solid #e8a838;
+    border-radius: 30px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .brochure-link a:hover {
+    background: #e8a838;
+    color: #1a1a2e;
+  }
+
+  /* ── ERROR STATE ── */
+  .field-group.error input,
+  .field-group.error textarea {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231,76,60,0.12);
+  }
+  .error-msg {
+    color: #e74c3c;
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+  }
+  .field-group.error .error-msg {
+    display: block;
+  }
+
+  /* ── SUCCESS TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #25d366;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+    z-index: 999;
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #1a1a2e;
+    color: #7a7a9e;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+  }
+  .footer .accent { color: #e8a838; font-weight: 700; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .header { padding: 28px 16px 24px; }
+    .header h1 { font-size: 26px; letter-spacing: 2px; }
+    .form-card { padding: 28px 20px 24px; }
+    .btn-row { flex-direction: column; }
+    .btn-whatsapp { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-logo">LS</div>
+  <h1>LUCKY <span>SALES</span></h1>
+  <div class="subtitle">Product Catalogue 2026</div>
+  <div class="tagline">Fill the form below &amp; connect with us on WhatsApp!</div>
+</div>
+
+<!-- ── FORM ── -->
+<div class="form-section">
+  <div class="form-card">
+    <div class="form-title">Enquiry Form</div>
+    <div class="form-desc">Share your details and we'll get back to you with the best deals</div>
+
+    <form id="enquiryForm" onsubmit="return false;">
+
+      <div class="field-group" id="fg-name">
+        <label>Your Name <span class="required">*</span></label>
+        <input type="text" id="name" placeholder="e.g. Rajesh Kumar" autocomplete="name">
+        <div class="error-msg">Please enter your name</div>
+      </div>
+
+      <div class="field-group" id="fg-contact">
+        <label>Contact Number <span class="required">*</span></label>
+        <input type="tel" id="contact" placeholder="e.g. 9876543210" maxlength="10" autocomplete="tel">
+        <div class="error-msg">Please enter a valid 10-digit number</div>
+      </div>
+
+      <div class="field-group" id="fg-shop">
+        <label>Shop / Business Name</label>
+        <input type="text" id="shop" placeholder="e.g. Rajesh Cycle Store" autocomplete="organization">
+      </div>
+
+      <div class="field-group" id="fg-city">
+        <label>City <span class="required">*</span></label>
+        <input type="text" id="city" placeholder="e.g. Lucknow" autocomplete="address-level2">
+      </div>
+
+      <div class="field-group" id="fg-message">
+        <label>Message / Products Interested In</label>
+        <textarea id="message" placeholder="e.g. I need bulk pricing for electric ride-ons and scooters..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-whatsapp btn-wa-1" onclick="sendWhatsApp('8808855855')">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <div class="btn-label">
+            <span class="btn-small">WhatsApp</span>
+            <span class="btn-number">8808855855</span>
+          </div>
+        </button>
+        <button type="button" class="btn-whatsapp btn-wa-2" onclick="sendWhatsApp('7408666688')">
+          <svg viewBox="0 0 24 24" fill="#e8a838"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <div class="btn-label">
+            <span class="btn-small">WhatsApp</span>
+            <span class="btn-number">7408666688</span>
+          </div>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- ── VIEW BROCHURE ── -->
+    <div class="brochure-link">
+      <a href="Lucky-Sales-Brochure.html" target="_blank">
+        📖 View Full Product Catalogue
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast">✅ Opening WhatsApp...</div>
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <span class="accent">LUCKY SALES</span> &bull; Kids' Rides, Cycles, Scooters &amp; Baby Products<br>
+  Call: <span class="accent">8808855855</span> / <span class="accent">7408666688</span>
+</div>
+
+<script>
+function validate() {
+  let valid = true;
+
+  // Name
+  const name = document.getElementById('name').value.trim();
+  const fgName = document.getElementById('fg-name');
+  if (!name) { fgName.classList.add('error'); valid = false; }
+  else { fgName.classList.remove('error'); }
+
+  // Contact
+  const contact = document.getElementById('contact').value.trim();
+  const fgContact = document.getElementById('fg-contact');
+  if (!/^\d{10}$/.test(contact)) { fgContact.classList.add('error'); valid = false; }
+  else { fgContact.classList.remove('error'); }
+
+  // City
+  const city = document.getElementById('city').value.trim();
+  const fgCity = document.getElementById('fg-city');
+  if (!city) { fgCity.classList.add('error'); valid = false; }
+  else { fgCity.classList.remove('error'); }
+
+  return valid;
+}
+
+function sendWhatsApp(number) {
+  if (!validate()) return;
+
+  const name = document.getElementById('name').value.trim();
+  const contact = document.getElementById('contact').value.trim();
+  const shop = document.getElementById('shop').value.trim();
+  const city = document.getElementById('city').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  let text = `🛒 *New Enquiry — Lucky Sales*\n\n`;
+  text += `👤 *Name:* ${name}\n`;
+  text += `📞 *Contact:* ${contact}\n`;
+  if (shop) text += `🏪 *Shop:* ${shop}\n`;
+  text += `🏙️ *City:* ${city}\n`;
+  if (message) text += `💬 *Message:* ${message}\n`;
+  text += `\n📋 _Sent from Lucky Sales Product Catalogue 2026_`;
+
+  const encoded = encodeURIComponent(text);
+  const url = `https://wa.me/91${number}?text=${encoded}`;
+
+  // Show toast
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+
+  // Open WhatsApp
+  window.open(url, '_blank');
+}
+
+// Clear error on input
+document.querySelectorAll('input, textarea').forEach(el => {
+  el.addEventListener('input', () => {
+    el.closest('.field-group').classList.remove('error');
+  });
+});
+
+// Allow only digits in contact field
+document.getElementById('contact').addEventListener('input', function() {
+  this.value = this.value.replace(/\D/g, '').slice(0, 10);
+});
+</script>
+
+</body>
+</html>
