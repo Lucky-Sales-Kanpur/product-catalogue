@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLO Kids Cycles — Enquiry Form | Lucky Sales</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f0e8;
+    color: #1a1a2e;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── LANG TOGGLE ── */
+  .lang-bar {
+    background: #12121f;
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px 16px;
+    gap: 4px;
+  }
+  .lang-btn {
+    padding: 6px 16px;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: #888;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .lang-btn:hover { color: #0077cc; }
+  .lang-btn.active {
+    background: #0077cc;
+    color: #fff;
+    border-color: #0077cc;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0a1628, #1a2d50);
+    color: #fff;
+    text-align: center;
+    padding: 32px 20px 28px;
+  }
+  .header .brand-badge {
+    display: inline-block;
+    background: #0077cc;
+    color: #fff;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .header img.logo {
+    max-width: 240px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: #fff;
+    padding: 8px 16px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 3px;
+  }
+  .header h1 span { color: #0077cc; }
+  .header .subtitle {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #7eb8e0;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .header .tagline {
+    font-size: 14px;
+    color: #a0b8d0;
+    margin-top: 10px;
+  }
+
+  /* ── FORM CONTAINER ── */
+  .form-section {
+    max-width: 520px;
+    margin: -24px auto 0;
+    padding: 0 16px 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .form-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 36px 32px 32px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+  }
+  .form-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a2e;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .form-desc {
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  /* ── FORM FIELDS ── */
+  .field-group { margin-bottom: 20px; }
+  .field-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  .field-group label .required { color: #0077cc; margin-left: 2px; }
+  .field-group input,
+  .field-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e8e8f0;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1a1a2e;
+    background: #fafafa;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .field-group input:focus,
+  .field-group textarea:focus {
+    border-color: #0077cc;
+    box-shadow: 0 0 0 3px rgba(0,119,204,0.15);
+    background: #fff;
+  }
+  .field-group input::placeholder,
+  .field-group textarea::placeholder { color: #bbb; }
+  .field-group textarea { resize: vertical; min-height: 80px; }
+
+  /* ── WHATSAPP BUTTONS ── */
+  .btn-row { display: flex; gap: 12px; margin-top: 28px; }
+  .btn-whatsapp {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 12px;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-decoration: none;
+  }
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+  }
+  .btn-whatsapp:active { transform: translateY(0); }
+  .btn-wa-1 { background: linear-gradient(135deg, #25d366, #128c7e); }
+  .btn-wa-2 { background: linear-gradient(135deg, #0a1628, #1a2d50); border: 2px solid #0077cc; }
+  .btn-whatsapp svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .btn-label { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+  .btn-label .btn-small { font-size: 10px; font-weight: 600; opacity: 0.85; letter-spacing: 1px; text-transform: uppercase; }
+  .btn-label .btn-number { font-size: 15px; font-weight: 800; letter-spacing: 1px; }
+
+  /* ── DIGIT COUNTER ── */
+  .digit-count { font-size: 12px; color: #aaa; margin-top: 4px; text-align: right; transition: color 0.2s; }
+  .digit-count.partial { color: #0077cc; }
+  .digit-count.complete { color: #25d366; font-weight: 700; }
+  .digit-count.overflow { color: #e74c3c; font-weight: 700; }
+
+  /* ── ERROR STATE ── */
+  .field-group.error input,
+  .field-group.error textarea { border-color: #e74c3c; box-shadow: 0 0 0 3px rgba(231,76,60,0.12); }
+  .error-msg { color: #e74c3c; font-size: 12px; margin-top: 4px; display: none; }
+  .field-group.error .error-msg { display: block; }
+
+  /* ── SUCCESS TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: #25d366; color: #fff; padding: 14px 28px; border-radius: 14px;
+    font-weight: 700; font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+    z-index: 999; opacity: 0; transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #0a1628;
+    color: #7a8da8;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+  }
+  .footer .accent { color: #0077cc; font-weight: 700; }
+  .footer .gold { color: #e8a838; font-weight: 700; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .header { padding: 24px 16px 20px; }
+    .header h1 { font-size: 24px; letter-spacing: 2px; }
+    .form-card { padding: 28px 20px 24px; }
+    .btn-row { flex-direction: column; }
+    .btn-whatsapp { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── LANGUAGE TOGGLE ── -->
+<div class="lang-bar">
+  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+  <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+</div>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="brand-badge" data-en="Partner Brand" data-hi="पार्टनर ब्रांड">Partner Brand</div>
+  <img class="logo" src="stylo-kids-cycles/logo.jpg" alt="STYLO Kids Cycles">
+  <h1>STYLO <span>KIDS CYCLES</span></h1>
+  <div class="subtitle" data-en="Premium Kids Bicycle Collection" data-hi="प्रीमियम बच्चों की साइकिल कलेक्शन">Premium Kids Bicycle Collection</div>
+  <div class="tagline" data-en="Fill the form below &amp; view the full STYLO catalogue!" data-hi="नीचे फॉर्म भरें और पूरा STYLO कैटलॉग देखें!">Fill the form below &amp; view the full STYLO catalogue!</div>
+</div>
+
+<!-- ── FORM ── -->
+<div class="form-section">
+  <div class="form-card">
+    <div class="form-title" data-en="Enquiry Form" data-hi="पूछताछ फॉर्म">Enquiry Form</div>
+    <div class="form-desc" data-en="Share your details to view the catalogue & connect on WhatsApp" data-hi="कैटलॉग देखने और WhatsApp पर जुड़ने के लिए अपनी जानकारी दें">Share your details to view the catalogue & connect on WhatsApp</div>
+
+    <form id="enquiryForm" onsubmit="return false;">
+
+      <div class="field-group" id="fg-name">
+        <label data-en="Your Name" data-hi="आपका नाम">Your Name <span class="required">*</span></label>
+        <input type="text" id="name" data-ph-en="e.g. Rajesh Kumar" data-ph-hi="जैसे: राजेश कुमार" placeholder="e.g. Rajesh Kumar" autocomplete="name">
+        <div class="error-msg" data-en="Please enter your name" data-hi="कृपया अपना नाम दर्ज करें">Please enter your name</div>
+      </div>
+
+      <div class="field-group" id="fg-contact">
+        <label data-en="Contact Number" data-hi="मोबाइल नंबर">Contact Number <span class="required">*</span></label>
+        <input type="tel" id="contact" data-ph-en="e.g. 9876543210" data-ph-hi="जैसे: 9876543210" placeholder="e.g. 9876543210" maxlength="10" minlength="10" pattern="[6-9]\d{9}" inputmode="numeric" autocomplete="tel">
+        <div class="digit-count" id="digitCount">0 / 10 digits</div>
+        <div class="error-msg" data-en="Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9" data-hi="कृपया 6, 7, 8 या 9 से शुरू होने वाला 10 अंकों का मोबाइल नंबर दर्ज करें">Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9</div>
+      </div>
+
+      <div class="field-group" id="fg-email">
+        <label data-en="Email ID" data-hi="ईमेल आईडी">Email ID <span style="font-weight:400; color:#aaa; font-size:11px;" data-en="(optional)" data-hi="(वैकल्पिक)">(optional)</span></label>
+        <input type="email" id="email" data-ph-en="e.g. rajesh@gmail.com" data-ph-hi="जैसे: rajesh@gmail.com" placeholder="e.g. rajesh@gmail.com" autocomplete="email">
+      </div>
+
+      <div class="field-group" id="fg-shop">
+        <label data-en="Shop / Business Name" data-hi="दुकान / व्यापार का नाम">Shop / Business Name</label>
+        <input type="text" id="shop" data-ph-en="e.g. Rajesh Cycle Store" data-ph-hi="जैसे: राजेश साइकिल स्टोर" placeholder="e.g. Rajesh Cycle Store" autocomplete="organization">
+      </div>
+
+      <div class="field-group" id="fg-city">
+        <label data-en="City" data-hi="शहर">City <span class="required">*</span></label>
+        <input type="text" id="city" data-ph-en="e.g. Lucknow" data-ph-hi="जैसे: लखनऊ" placeholder="e.g. Lucknow" autocomplete="address-level2">
+      </div>
+
+      <div class="field-group" id="fg-message">
+        <label data-en="Message / Cycles Interested In" data-hi="संदेश / कौन सी साइकिल चाहिए">Message / Cycles Interested In</label>
+        <textarea id="message" data-ph-en="e.g. I need bulk pricing for 14T and 20T cycles..." data-ph-hi="जैसे: 14T और 20T साइकिल का होलसेल रेट चाहिए..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-whatsapp btn-wa-1" onclick="sendWhatsApp('8808855855')">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <div class="btn-label">
+            <span class="btn-small">WhatsApp</span>
+            <span class="btn-number">8808855855</span>
+          </div>
+        </button>
+        <button type="button" class="btn-whatsapp btn-wa-2" onclick="sendWhatsApp('7408666688')">
+          <svg viewBox="0 0 24 24" fill="#0077cc"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <div class="btn-label">
+            <span class="btn-small">WhatsApp</span>
+            <span class="btn-number">7408666688</span>
+          </div>
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast" data-en="✅ Opening WhatsApp & Catalogue..." data-hi="✅ WhatsApp और कैटलॉग खुल रहा है...">✅ Opening WhatsApp & Catalogue...</div>
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <span class="accent">STYLO Kids Cycles</span> — <span data-en="Available at" data-hi="उपलब्ध है">Available at</span> <span class="gold">LUCKY SALES</span>, Kanpur<br>
+  <span data-en="Call" data-hi="कॉल करें">Call</span>: <span class="accent">8808855855</span> / <span class="accent">7408666688</span>
+</div>
+
+<script>
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    const text = el.getAttribute('data-' + lang);
+    if (text) el.innerHTML = text;
+  });
+
+  document.querySelectorAll('[data-ph-' + lang + ']').forEach(el => {
+    const ph = el.getAttribute('data-ph-' + lang);
+    if (ph) el.placeholder = ph;
+  });
+
+  document.querySelectorAll('label[data-' + lang + ']').forEach(label => {
+    const text = label.getAttribute('data-' + lang);
+    const req = label.querySelector('.required');
+    if (text && req) {
+      label.innerHTML = text + ' <span class="required">*</span>';
+    }
+  });
+
+  updateDigitCount();
+}
+
+function validate() {
+  let valid = true;
+
+  const name = document.getElementById('name').value.trim();
+  const fgName = document.getElementById('fg-name');
+  if (!name) { fgName.classList.add('error'); valid = false; }
+  else { fgName.classList.remove('error'); }
+
+  const contact = document.getElementById('contact').value.trim();
+  const fgContact = document.getElementById('fg-contact');
+  if (!/^[6-9]\d{9}$/.test(contact)) { fgContact.classList.add('error'); valid = false; }
+  else { fgContact.classList.remove('error'); }
+
+  const city = document.getElementById('city').value.trim();
+  const fgCity = document.getElementById('fg-city');
+  if (!city) { fgCity.classList.add('error'); valid = false; }
+  else { fgCity.classList.remove('error'); }
+
+  return valid;
+}
+
+// Google Sheet backend URL
+const SHEET_URL = '';
+
+function saveToSheet(data) {
+  if (!SHEET_URL) return;
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).catch(() => {});
+}
+
+function sendWhatsApp(number) {
+  if (!validate()) return;
+
+  const name = document.getElementById('name').value.trim();
+  const contact = document.getElementById('contact').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const shop = document.getElementById('shop').value.trim();
+  const city = document.getElementById('city').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  saveToSheet({
+    timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+    name, contact, email, shop, city, message,
+    whatsapp_to: number,
+    source: 'STYLO Kids Cycles'
+  });
+
+  let text = `🚲 *STYLO Kids Cycles — Enquiry via Lucky Sales*\n\n`;
+  text += `👤 *Name:* ${name}\n`;
+  text += `📞 *Contact:* ${contact}\n`;
+  if (email) text += `📧 *Email:* ${email}\n`;
+  if (shop) text += `🏪 *Shop:* ${shop}\n`;
+  text += `🏙️ *City:* ${city}\n`;
+  if (message) text += `💬 *Message:* ${message}\n`;
+  text += `\n📋 _Sent from STYLO Kids Cycles Catalogue — Lucky Sales 2026_`;
+
+  const encoded = encodeURIComponent(text);
+  const url = `https://wa.me/91${number}?text=${encoded}`;
+
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+
+  window.open(url, '_blank');
+
+  // Redirect to STYLO catalogue after a short delay
+  setTimeout(() => {
+    window.location.href = 'Stylo-Kids-Cycles.html';
+  }, 1500);
+}
+
+document.querySelectorAll('input, textarea').forEach(el => {
+  el.addEventListener('input', () => {
+    el.closest('.field-group').classList.remove('error');
+  });
+});
+
+const contactInput = document.getElementById('contact');
+const digitCount = document.getElementById('digitCount');
+
+function updateDigitCount() {
+  const len = contactInput.value.length;
+  const isHi = currentLang === 'hi';
+  digitCount.textContent = len + ' / 10 ' + (isHi ? 'अंक' : 'digits');
+  digitCount.classList.remove('partial', 'complete', 'overflow');
+  if (len === 10) {
+    if (/^[6-9]/.test(contactInput.value)) {
+      digitCount.textContent = '✅ 10 / 10 ' + (isHi ? 'अंक' : 'digits');
+      digitCount.classList.add('complete');
+    } else {
+      digitCount.textContent = isHi ? '⚠️ नंबर 6, 7, 8 या 9 से शुरू होना चाहिए' : '⚠️ Must start with 6, 7, 8 or 9';
+      digitCount.classList.add('overflow');
+    }
+  } else if (len > 0) {
+    digitCount.classList.add('partial');
+  }
+}
+
+contactInput.addEventListener('input', function() {
+  this.value = this.value.replace(/\D/g, '').slice(0, 10);
+  updateDigitCount();
+});
+
+contactInput.addEventListener('paste', function(e) {
+  e.preventDefault();
+  const pasted = (e.clipboardData || window.clipboardData).getData('text');
+  const digits = pasted.replace(/\D/g, '').slice(-10);
+  this.value = digits;
+  updateDigitCount();
+});
+
+contactInput.addEventListener('keypress', function(e) {
+  if (!/\d/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Tab') {
+    e.preventDefault();
+  }
+});
+</script>
+
+</body>
+</html>
