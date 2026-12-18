@@ -468,6 +468,20 @@ function validate() {
   return valid;
 }
 
+// ══════ Google Sheet backend URL ══════
+// PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW (see setup guide)
+const SHEET_URL = '';
+
+function saveToSheet(data) {
+  if (!SHEET_URL) return;
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).catch(() => {});
+}
+
 function sendWhatsApp(number) {
   if (!validate()) return;
 
@@ -477,6 +491,13 @@ function sendWhatsApp(number) {
   const shop = document.getElementById('shop').value.trim();
   const city = document.getElementById('city').value.trim();
   const message = document.getElementById('message').value.trim();
+
+  // Save to Google Sheet
+  saveToSheet({
+    timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+    name, contact, email, shop, city, message,
+    whatsapp_to: number
+  });
 
   let text = `🛒 *New Enquiry — Lucky Sales*\n\n`;
   text += `👤 *Name:* ${name}\n`;
