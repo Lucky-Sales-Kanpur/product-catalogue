@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLO Kids Cycles — Available at Lucky Sales</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f0e8;
+    color: #1a1a2e;
+    line-height: 1.6;
+  }
+
+  /* ── LANG TOGGLE ── */
+  .lang-bar {
+    background: #12121f;
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px 16px;
+    gap: 4px;
+  }
+  .lang-btn {
+    padding: 6px 16px;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: #888;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .lang-btn:hover { color: #0077cc; }
+  .lang-btn.active {
+    background: #0077cc;
+    color: #fff;
+    border-color: #0077cc;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0a1628, #1a2d50);
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px 32px;
+  }
+  .header .brand-badge {
+    display: inline-block;
+    background: #0077cc;
+    color: #fff;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 4px;
+  }
+  .header h1 span { color: #0077cc; }
+  .header .subtitle {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #7eb8e0;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .header .tagline {
+    font-size: 15px;
+    color: #a0b8d0;
+    margin-top: 12px;
+  }
+  .header .dealer-note {
+    display: inline-block;
+    margin-top: 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #c0d8ee;
+  }
+  .header .dealer-note strong { color: #fff; }
+
+  /* ── PRODUCT GRID ── */
+  .products-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 16px 20px;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-title .bar {
+    width: 5px;
+    height: 28px;
+    background: #0077cc;
+    border-radius: 3px;
+  }
+  .section-title h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a2e;
+  }
+  .section-title .count {
+    background: #1a1a2e;
+    color: #0077cc;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .product-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e0e0e8;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+  }
+  .product-img {
+    width: 100%;
+    display: block;
+  }
+  .product-label {
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .product-label .model {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1a1a2e;
+    text-transform: uppercase;
+  }
+  .product-label .size {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0077cc;
+    margin-top: 2px;
+  }
+
+  /* ── WHATSAPP CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 32px 16px 40px;
+  }
+  .cta-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+  }
+  .cta-desc {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 20px;
+  }
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-wa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  .btn-wa-green { background: linear-gradient(135deg, #25d366, #128c7e); }
+  .btn-wa-dark { background: linear-gradient(135deg, #1a1a2e, #2d2d50); border: 2px solid #0077cc; }
+  .btn-wa svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #0a1628;
+    color: #7a8da8;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+  }
+  .footer .accent { color: #0077cc; font-weight: 700; }
+  .footer .gold { color: #e8a838; font-weight: 700; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .header h1 { font-size: 28px; letter-spacing: 2px; }
+  }
+  @media (max-width: 480px) {
+    .product-grid { grid-template-columns: 1fr; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .btn-wa { width: 100%; max-width: 300px; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── LANGUAGE TOGGLE ── -->
+<div class="lang-bar">
+  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+  <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+</div>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="brand-badge" data-en="Partner Brand" data-hi="पार्टनर ब्रांड">Partner Brand</div>
+  <h1>STYLO <span>KIDS CYCLES</span></h1>
+  <div class="subtitle" data-en="Premium Kids Bicycle Collection" data-hi="प्रीमियम बच्चों की साइकिल कलेक्शन">Premium Kids Bicycle Collection</div>
+  <div class="tagline" data-en="Ride Beyond Limits — Durable, Stylish & Safe cycles for every age" data-hi="Ride Beyond Limits — हर उम्र के लिए मजबूत, स्टाइलिश और सुरक्षित साइकिल">Ride Beyond Limits — Durable, Stylish & Safe cycles for every age</div>
+  <div class="dealer-note" data-en="<strong>Available at Lucky Sales, Kanpur</strong> — Wholesale &amp; Retail" data-hi="<strong>Lucky Sales, कानपुर में उपलब्ध</strong> — थोक और रिटेल"><strong>Available at Lucky Sales, Kanpur</strong> — Wholesale &amp; Retail</div>
+</div>
+
+<!-- ══════════════ 14T RANGE ══════════════ -->
+<div class="products-section">
+  <div class="section-title">
+    <div class="bar"></div>
+    <h2 data-en="14T — Toddler Range (Age 2–4)" data-hi="14T — छोटे बच्चों के लिए (उम्र 2–4)">14T — Toddler Range (Age 2–4)</h2>
+    <span class="count">7 MODELS</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/crown 14t.jpg" alt="Crown 14T">
+      <div class="product-label"><div class="model">Crown</div><div class="size">14T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/groot 14t.jpg" alt="Groot 14T">
+      <div class="product-label"><div class="model">Groot</div><div class="size">14T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/ice pop 14t 1.jpg" alt="Ice Pop 14T">
+      <div class="product-label"><div class="model">Ice Pop</div><div class="size">14T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/ice pop 14t 2.jpg" alt="Ice Pop 14T Variant">
+      <div class="product-label"><div class="model">Ice Pop</div><div class="size">14T — Variant 2</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/Platoon 14t.jpg" alt="Platoon 14T">
+      <div class="product-label"><div class="model">Platoon</div><div class="size">14T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/quebec 14t black.jpg" alt="Quebec 14T">
+      <div class="product-label"><div class="model">Quebec</div><div class="size">14T — Black</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/sunkee 14t.jpg" alt="Sunkee 14T">
+      <div class="product-label"><div class="model">Sunkee</div><div class="size">14T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/tekken 14t red_.jpg" alt="Tekken 14T">
+      <div class="product-label"><div class="model">Tekken</div><div class="size">14T — Red</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ 16T RANGE ══════════════ -->
+<div class="products-section">
+  <div class="section-title">
+    <div class="bar"></div>
+    <h2 data-en="16T — Kids Range (Age 4–6)" data-hi="16T — बच्चों के लिए (उम्र 4–6)">16T — Kids Range (Age 4–6)</h2>
+    <span class="count">2 MODELS</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/miss baby 16t.jpg" alt="Miss Baby 16T">
+      <div class="product-label"><div class="model">Miss Baby</div><div class="size">16T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/Mogli 16t.jpg" alt="Mogli 16T">
+      <div class="product-label"><div class="model">Mogli</div><div class="size">16T</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ 20T RANGE ══════════════ -->
+<div class="products-section">
+  <div class="section-title">
+    <div class="bar"></div>
+    <h2 data-en="20T — Junior Range (Age 6–9)" data-hi="20T — जूनियर रेंज (उम्र 6–9)">20T — Junior Range (Age 6–9)</h2>
+    <span class="count">3 MODELS</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/ampire 20t.jpg" alt="Ampire 20T">
+      <div class="product-label"><div class="model">Ampire</div><div class="size">20T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/crazy 20t_.jpg" alt="Crazy 20T">
+      <div class="product-label"><div class="model">Crazy</div><div class="size">20T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/tekken 20t.jpg" alt="Tekken 20T">
+      <div class="product-label"><div class="model">Tekken</div><div class="size">20T</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ 26T RANGE ══════════════ -->
+<div class="products-section">
+  <div class="section-title">
+    <div class="bar"></div>
+    <h2 data-en="26T — Senior Range (Age 9+)" data-hi="26T — सीनियर रेंज (उम्र 9+)">26T — Senior Range (Age 9+)</h2>
+    <span class="count">8 MODELS</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/expeedo 26t red.jpg" alt="Expeedo 26T">
+      <div class="product-label"><div class="model">Expeedo</div><div class="size">26T — Red</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/fenk 26t.jpg" alt="Fenk 26T">
+      <div class="product-label"><div class="model">Fenk</div><div class="size">26T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/fenk 26t copy.jpg" alt="Fenk 26T Variant">
+      <div class="product-label"><div class="model">Fenk</div><div class="size">26T — Variant 2</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/maverick 26t.jpg" alt="Maverick 26T">
+      <div class="product-label"><div class="model">Maverick</div><div class="size">26T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/maverick 26t-1.jpg" alt="Maverick 26T Variant">
+      <div class="product-label"><div class="model">Maverick</div><div class="size">26T — Variant 2</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/platon 26t.jpg" alt="Platon 26T">
+      <div class="product-label"><div class="model">Platon</div><div class="size">26T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/quantom 26t red & black.jpg" alt="Quantom 26T Red & Black">
+      <div class="product-label"><div class="model">Quantom</div><div class="size">26T — Red & Black</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/quantom 26t coffe & white.jpg" alt="Quantom 26T Coffee & White">
+      <div class="product-label"><div class="model">Quantom</div><div class="size">26T — Coffee & White</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/quebec 26t.jpg" alt="Quebec 26T">
+      <div class="product-label"><div class="model">Quebec</div><div class="size">26T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/stering 26t.jpg" alt="Stering 26T">
+      <div class="product-label"><div class="model">Stering</div><div class="size">26T</div></div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/watcher 26t.jpg" alt="Watcher 26T">
+      <div class="product-label"><div class="model">Watcher</div><div class="size">26T</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ GIRLS SPECIAL ══════════════ -->
+<div class="products-section">
+  <div class="section-title">
+    <div class="bar" style="background:#e855a0;"></div>
+    <h2 data-en="Girls Special" data-hi="गर्ल्स स्पेशल">Girls Special</h2>
+    <span class="count" style="color:#e855a0;">1 MODEL</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img class="product-img" src="stylo-kids-cycles/stylo girlish.jpg" alt="Stylo Girlish">
+      <div class="product-label"><div class="model">Stylo Girlish</div><div class="size">Girls Edition</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ WHATSAPP CTA ══════════════ -->
+<div class="cta-section">
+  <div class="cta-title" data-en="Interested? Contact Lucky Sales Now!" data-hi="पसंद आया? अभी Lucky Sales से संपर्क करें!">Interested? Contact Lucky Sales Now!</div>
+  <div class="cta-desc" data-en="WhatsApp us for prices, availability & bulk orders" data-hi="कीमत, उपलब्धता और थोक ऑर्डर के लिए WhatsApp करें">WhatsApp us for prices, availability & bulk orders</div>
+  <div class="cta-buttons">
+    <a class="btn-wa btn-wa-green" href="https://wa.me/918808855855?text=%F0%9F%9A%B2%20Hi%2C%20I%27m%20interested%20in%20STYLO%20Kids%20Cycles.%20Please%20share%20prices%20and%20availability.%20%E2%80%94%20Sent%20from%20Lucky%20Sales%20Catalogue" target="_blank">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp 8808855855
+    </a>
+    <a class="btn-wa btn-wa-dark" href="https://wa.me/917408666688?text=%F0%9F%9A%B2%20Hi%2C%20I%27m%20interested%20in%20STYLO%20Kids%20Cycles.%20Please%20share%20prices%20and%20availability.%20%E2%80%94%20Sent%20from%20Lucky%20Sales%20Catalogue" target="_blank">
+      <svg viewBox="0 0 24 24" fill="#0077cc"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp 7408666688
+    </a>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <span class="accent">STYLO Kids Cycles</span> — <span data-en="Available at" data-hi="उपलब्ध है">Available at</span> <span class="gold">LUCKY SALES</span>, Kanpur<br>
+  Call: <span class="accent">8808855855</span> / <span class="accent">7408666688</span>
+</div>
+
+<script>
+let currentLang = 'en';
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    const text = el.getAttribute('data-' + lang);
+    if (text) el.innerHTML = text;
+  });
+}
+</script>
+
+</body>
+</html>
