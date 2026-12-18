@@ -14,6 +14,35 @@
     min-height: 100vh;
   }
 
+  /* ── LANG TOGGLE ── */
+  .lang-bar {
+    background: #12121f;
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px 16px;
+    gap: 4px;
+  }
+  .lang-btn {
+    padding: 6px 16px;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: #888;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .lang-btn:hover {
+    color: #e8a838;
+  }
+  .lang-btn.active {
+    background: #e8a838;
+    color: #1a1a2e;
+    border-color: #e8a838;
+  }
+
   /* ── HEADER ── */
   .header {
     background: #1a1a2e;
@@ -291,53 +320,59 @@
 </head>
 <body>
 
+<!-- ── LANGUAGE TOGGLE ── -->
+<div class="lang-bar">
+  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+  <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+</div>
+
 <!-- ── HEADER ── -->
 <div class="header">
   <div class="header-logo">LS</div>
   <h1>LUCKY <span>SALES</span></h1>
-  <div class="subtitle">Product Catalogue 2026</div>
-  <div class="tagline">Fill the form below &amp; connect with us on WhatsApp!</div>
+  <div class="subtitle" data-en="Product Catalogue 2026" data-hi="प्रोडक्ट कैटलॉग 2026">Product Catalogue 2026</div>
+  <div class="tagline" data-en="Fill the form below &amp; connect with us on WhatsApp!" data-hi="नीचे फॉर्म भरें और WhatsApp पर हमसे जुड़ें!">Fill the form below &amp; connect with us on WhatsApp!</div>
 </div>
 
 <!-- ── FORM ── -->
 <div class="form-section">
   <div class="form-card">
-    <div class="form-title">Enquiry Form</div>
-    <div class="form-desc">Share your details and we'll get back to you with the best deals</div>
+    <div class="form-title" data-en="Enquiry Form" data-hi="पूछताछ फॉर्म">Enquiry Form</div>
+    <div class="form-desc" data-en="Share your details and we'll get back to you with the best deals" data-hi="अपनी जानकारी दें, हम आपको बेहतरीन डील देंगे">Share your details and we'll get back to you with the best deals</div>
 
     <form id="enquiryForm" onsubmit="return false;">
 
       <div class="field-group" id="fg-name">
-        <label>Your Name <span class="required">*</span></label>
-        <input type="text" id="name" placeholder="e.g. Rajesh Kumar" autocomplete="name">
-        <div class="error-msg">Please enter your name</div>
+        <label data-en="Your Name" data-hi="आपका नाम">Your Name <span class="required">*</span></label>
+        <input type="text" id="name" data-ph-en="e.g. Rajesh Kumar" data-ph-hi="जैसे: राजेश कुमार" placeholder="e.g. Rajesh Kumar" autocomplete="name">
+        <div class="error-msg" data-en="Please enter your name" data-hi="कृपया अपना नाम दर्ज करें">Please enter your name</div>
       </div>
 
       <div class="field-group" id="fg-contact">
-        <label>Contact Number <span class="required">*</span></label>
-        <input type="tel" id="contact" placeholder="e.g. 9876543210" maxlength="10" minlength="10" pattern="[6-9]\d{9}" inputmode="numeric" autocomplete="tel">
+        <label data-en="Contact Number" data-hi="मोबाइल नंबर">Contact Number <span class="required">*</span></label>
+        <input type="tel" id="contact" data-ph-en="e.g. 9876543210" data-ph-hi="जैसे: 9876543210" placeholder="e.g. 9876543210" maxlength="10" minlength="10" pattern="[6-9]\d{9}" inputmode="numeric" autocomplete="tel">
         <div class="digit-count" id="digitCount">0 / 10 digits</div>
-        <div class="error-msg">Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9</div>
+        <div class="error-msg" data-en="Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9" data-hi="कृपया 6, 7, 8 या 9 से शुरू होने वाला 10 अंकों का मोबाइल नंबर दर्ज करें">Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9</div>
       </div>
 
       <div class="field-group" id="fg-email">
-        <label>Email ID <span style="font-weight:400; color:#aaa; font-size:11px;">(optional)</span></label>
-        <input type="email" id="email" placeholder="e.g. rajesh@gmail.com" autocomplete="email">
+        <label data-en="Email ID" data-hi="ईमेल आईडी">Email ID <span style="font-weight:400; color:#aaa; font-size:11px;" data-en="(optional)" data-hi="(वैकल्पिक)">(optional)</span></label>
+        <input type="email" id="email" data-ph-en="e.g. rajesh@gmail.com" data-ph-hi="जैसे: rajesh@gmail.com" placeholder="e.g. rajesh@gmail.com" autocomplete="email">
       </div>
 
       <div class="field-group" id="fg-shop">
-        <label>Shop / Business Name</label>
-        <input type="text" id="shop" placeholder="e.g. Rajesh Cycle Store" autocomplete="organization">
+        <label data-en="Shop / Business Name" data-hi="दुकान / व्यापार का नाम">Shop / Business Name</label>
+        <input type="text" id="shop" data-ph-en="e.g. Rajesh Cycle Store" data-ph-hi="जैसे: राजेश साइकिल स्टोर" placeholder="e.g. Rajesh Cycle Store" autocomplete="organization">
       </div>
 
       <div class="field-group" id="fg-city">
-        <label>City <span class="required">*</span></label>
-        <input type="text" id="city" placeholder="e.g. Lucknow" autocomplete="address-level2">
+        <label data-en="City" data-hi="शहर">City <span class="required">*</span></label>
+        <input type="text" id="city" data-ph-en="e.g. Lucknow" data-ph-hi="जैसे: लखनऊ" placeholder="e.g. Lucknow" autocomplete="address-level2">
       </div>
 
       <div class="field-group" id="fg-message">
-        <label>Message / Products Interested In</label>
-        <textarea id="message" placeholder="e.g. I need bulk pricing for electric ride-ons and scooters..."></textarea>
+        <label data-en="Message / Products Interested In" data-hi="संदेश / कौन से प्रोडक्ट चाहिए">Message / Products Interested In</label>
+        <textarea id="message" data-ph-en="e.g. I need bulk pricing for electric ride-ons and scooters..." data-ph-hi="जैसे: इलेक्ट्रिक राइड-ऑन और स्कूटर का होलसेल रेट चाहिए..."></textarea>
       </div>
 
       <div class="btn-row">
@@ -361,7 +396,7 @@
 
     <!-- ── VIEW BROCHURE ── -->
     <div class="brochure-link">
-      <a href="Lucky-Sales-Brochure.html" target="_blank">
+      <a href="Lucky-Sales-Brochure.html" target="_blank" data-en="📖 View Full Product Catalogue" data-hi="📖 पूरा प्रोडक्ट कैटलॉग देखें">
         📖 View Full Product Catalogue
       </a>
     </div>
@@ -370,15 +405,45 @@
 </div>
 
 <!-- ── TOAST ── -->
-<div class="toast" id="toast">✅ Opening WhatsApp...</div>
+<div class="toast" id="toast" data-en="✅ Opening WhatsApp..." data-hi="✅ WhatsApp खुल रहा है...">✅ Opening WhatsApp...</div>
 
 <!-- ── FOOTER ── -->
 <div class="footer">
-  <span class="accent">LUCKY SALES</span> &bull; Kids' Rides, Cycles, Scooters &amp; Baby Products<br>
-  Call: <span class="accent">8808855855</span> / <span class="accent">7408666688</span>
+  <span class="accent">LUCKY SALES</span> &bull; <span data-en="Kids' Rides, Cycles, Scooters &amp; Baby Products" data-hi="बच्चों की राइड्स, साइकिल, स्कूटर और बेबी प्रोडक्ट्स">Kids' Rides, Cycles, Scooters &amp; Baby Products</span><br>
+  <span data-en="Call" data-hi="कॉल करें">Call</span>: <span class="accent">8808855855</span> / <span class="accent">7408666688</span>
 </div>
 
 <script>
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    const text = el.getAttribute('data-' + lang);
+    if (text) el.innerHTML = text;
+  });
+
+  document.querySelectorAll('[data-ph-' + lang + ']').forEach(el => {
+    const ph = el.getAttribute('data-ph-' + lang);
+    if (ph) el.placeholder = ph;
+  });
+
+  // Update labels that have required asterisks
+  document.querySelectorAll('label[data-' + lang + ']').forEach(label => {
+    const text = label.getAttribute('data-' + lang);
+    const req = label.querySelector('.required');
+    if (text && req) {
+      label.innerHTML = text + ' <span class="required">*</span>';
+    }
+  });
+
+  updateDigitCount();
+}
+
 function validate() {
   let valid = true;
 
@@ -447,14 +512,15 @@ const digitCount = document.getElementById('digitCount');
 
 function updateDigitCount() {
   const len = contactInput.value.length;
-  digitCount.textContent = len + ' / 10 digits';
+  const isHi = currentLang === 'hi';
+  digitCount.textContent = len + ' / 10 ' + (isHi ? 'अंक' : 'digits');
   digitCount.classList.remove('partial', 'complete', 'overflow');
   if (len === 10) {
     if (/^[6-9]/.test(contactInput.value)) {
-      digitCount.textContent = '✅ 10 / 10 digits';
+      digitCount.textContent = '✅ 10 / 10 ' + (isHi ? 'अंक' : 'digits');
       digitCount.classList.add('complete');
     } else {
-      digitCount.textContent = '⚠️ Must start with 6, 7, 8 or 9';
+      digitCount.textContent = isHi ? '⚠️ नंबर 6, 7, 8 या 9 से शुरू होना चाहिए' : '⚠️ Must start with 6, 7, 8 or 9';
       digitCount.classList.add('overflow');
     }
   } else if (len > 0) {
