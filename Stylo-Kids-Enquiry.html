@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STYLO Kids Cycles — Enquiry Form | Lucky Sales</title>
+<title>STYLO Kids Cycles — Enquiry Form</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -304,7 +304,7 @@
 
 <!-- ── FOOTER ── -->
 <div class="footer">
-  <span class="accent">STYLO Kids Cycles</span> — <span data-en="Available at" data-hi="उपलब्ध है">Available at</span> <span class="gold">LUCKY SALES</span>, Kanpur<br>
+  <span class="accent">STYLO Kids Cycles</span> — <span data-en="Premium Kids Bicycle Collection" data-hi="प्रीमियम बच्चों की साइकिल कलेक्शन">Premium Kids Bicycle Collection</span><br>
   <span data-en="Call" data-hi="कॉल करें">Call</span>: <span class="accent">9914022416</span> (Mr. Kalra)
 </div>
 
@@ -388,14 +388,14 @@ function sendWhatsApp(number) {
     source: 'STYLO Kids Cycles'
   });
 
-  let text = `🚲 *STYLO Kids Cycles — Enquiry via Lucky Sales*\n\n`;
+  let text = `🚲 *STYLO Kids Cycles — New Enquiry*\n\n`;
   text += `👤 *Name:* ${name}\n`;
   text += `📞 *Contact:* ${contact}\n`;
   if (email) text += `📧 *Email:* ${email}\n`;
   if (shop) text += `🏪 *Shop:* ${shop}\n`;
   text += `🏙️ *City:* ${city}\n`;
   if (message) text += `💬 *Message:* ${message}\n`;
-  text += `\n📋 _Sent from STYLO Kids Cycles Catalogue — Lucky Sales 2026_`;
+  text += `\n📋 _Sent from STYLO Kids Cycles Catalogue 2026_`;
 
   const encoded = encodeURIComponent(text);
   const url = `https://wa.me/91${number}?text=${encoded}`;
